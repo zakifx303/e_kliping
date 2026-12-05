@@ -42,7 +42,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
     final fallbackValue = fieldName == 'sentimen'
         ? 'Netral'
         : fieldName == 'kategori'
-        ? 'Lainnya'
+        ? 'Umum'
         : dropdownOptions?.first ?? '';
     final normalizedFallback = dropdownOptions?.contains(fallbackValue) == true
         ? fallbackValue
@@ -285,7 +285,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
                     'kategori',
                     'Ubah Kategori',
                     true,
-                    ['Berita Agama', 'Pendidikan', 'Umum','Prestasi','Lainnya'],
+                    ['Berita Agama', 'Pendidikan', 'Umum','Prestasi'],
                     false,
                   ),
                   child: Container(
@@ -300,7 +300,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
                     child: Row(
                       children: [
                         Text(
-                          _dataSementara['kategori'] ?? 'Lainnya',
+                          _dataSementara['kategori'] ?? 'Umum',
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(width: 8),

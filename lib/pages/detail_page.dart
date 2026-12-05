@@ -137,7 +137,7 @@ class _DetailPageState extends State<DetailPage> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    widget.data['kategori'] ?? 'Lainnya',
+                    widget.data['kategori'] ?? 'Umum',
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
