@@ -80,9 +80,7 @@ class _TambahKlipingPageState extends State<TambahKlipingPage> {
       _isLoading = true;
     });
 
-    var uri = Uri.parse(
-      "http://192.168.100.106/api_ekliping/simpan_kliping.php",
-    );
+    var uri = Uri.parse("http://10.96.163.233/api_ekliping/simpan_kliping.php");
     var request = http.MultipartRequest("POST", uri);
 
     request.fields['username'] = UserSession.currentUsername;
@@ -135,10 +133,14 @@ class _TambahKlipingPageState extends State<TambahKlipingPage> {
       }
     } on TimeoutException {
       // Kasus 3: server terlalu lama menjawab
-      _tampilkanPesan('Server tidak merespons. Periksa koneksi lalu coba lagi.');
+      _tampilkanPesan(
+        'Server tidak merespons. Periksa koneksi lalu coba lagi.',
+      );
     } on FormatException {
       // Balasan server bukan JSON yang benar
-      _tampilkanPesan('Balasan server tidak dapat dibaca. Hubungi pengelola app.');
+      _tampilkanPesan(
+        'Balasan server tidak dapat dibaca. Hubungi pengelola app.',
+      );
     } catch (e) {
       // Kasus lain, biasanya server mati atau tidak ada koneksi
       debugPrint("ERROR SIMPAN: $e");
@@ -190,7 +192,8 @@ class _TambahKlipingPageState extends State<TambahKlipingPage> {
               hint: 'Pilih kategori',
               value: _selectedKategori,
               items: _kategoriList,
-              onChanged: (val) => setState(() => _selectedKategori = val ?? 'Otomatis'),
+              onChanged: (val) =>
+                  setState(() => _selectedKategori = val ?? 'Otomatis'),
             ),
             const SizedBox(height: 16),
 

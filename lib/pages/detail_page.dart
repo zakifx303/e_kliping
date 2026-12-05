@@ -52,7 +52,7 @@ class _DetailPageState extends State<DetailPage> {
 
     try {
       final response = await http.post(
-        Uri.parse('http://192.168.100.106/api_ekliping/hapus_kliping.php'),
+        Uri.parse('http://10.96.163.233/api_ekliping/hapus_kliping.php'),
         body: {'id': id},
       );
       if (response.statusCode != 200) {
@@ -100,7 +100,7 @@ class _DetailPageState extends State<DetailPage> {
     // Cek Gambar
     final String? namaGambar = widget.data['gambar'];
     final String urlGambar = (namaGambar != null && namaGambar.isNotEmpty)
-        ? "http://192.168.100.106/api_ekliping/uploads/$namaGambar"
+        ? "http://10.96.163.233/api_ekliping/uploads/$namaGambar"
         : "";
 
     return Scaffold(

@@ -37,9 +37,23 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
     TextEditingController controller = TextEditingController(
       text: _dataSementara[fieldName]?.toString() ?? '',
     );
-    String dropdownValue =
-        _dataSementara[fieldName]?.toString() ??
-        (dropdownOptions != null ? dropdownOptions.first : '');
+    final savedDropdownValue =
+        _dataSementara[fieldName]?.toString().trim() ?? '';
+    final fallbackValue = fieldName == 'sentimen'
+        ? 'Netral'
+        : fieldName == 'kategori'
+        ? 'Lainnya'
+        : dropdownOptions?.first ?? '';
+    final normalizedFallback = dropdownOptions?.contains(fallbackValue) == true
+        ? fallbackValue
+        : dropdownOptions?.first ?? '';
+    String dropdownValue = dropdownOptions == null
+        ? savedDropdownValue
+        : dropdownOptions.firstWhere(
+            (option) =>
+                option.toLowerCase() == savedDropdownValue.toLowerCase(),
+            orElse: () => normalizedFallback,
+          );
 
     showDialog(
       context: context,
@@ -195,7 +209,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
       _isLoading = true;
     });
 
-    var uri = Uri.parse("http://192.168.100.106/api_ekliping/edit_kliping.php");
+    var uri = Uri.parse("http://10.96.163.233/api_ekliping/edit_kliping.php");
     var request = http.MultipartRequest("POST", uri);
 
     request.fields['id'] = _dataSementara['id'].toString();
@@ -243,7 +257,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
     String urlGambarLama =
         (_dataSementara['gambar'] != null &&
             _dataSementara['gambar'].toString().isNotEmpty)
-        ? "http://192.168.100.106/api_ekliping/uploads/${_dataSementara['gambar']}"
+        ? "http://10.96.163.233/api_ekliping/uploads/${_dataSementara['gambar']}"
         : "";
 
     return Scaffold(
