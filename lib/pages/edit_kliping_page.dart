@@ -209,7 +209,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
       _isLoading = true;
     });
 
-    var uri = Uri.parse("http://10.96.163.233/api_ekliping/edit_kliping.php");
+    var uri = Uri.parse("http://192.168.100.106/api_ekliping/edit_kliping.php");
     var request = http.MultipartRequest("POST", uri);
 
     request.fields['id'] = _dataSementara['id'].toString();
@@ -257,7 +257,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
     String urlGambarLama =
         (_dataSementara['gambar'] != null &&
             _dataSementara['gambar'].toString().isNotEmpty)
-        ? "http://10.96.163.233/api_ekliping/uploads/${_dataSementara['gambar']}"
+        ? "http://192.168.100.106/api_ekliping/uploads/${_dataSementara['gambar']}"
         : "";
 
     return Scaffold(
@@ -285,7 +285,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
                     'kategori',
                     'Ubah Kategori',
                     true,
-                    ['Berita Agama', 'Pendidikan', 'Umum','Prestasi'],
+                    ['Berita Agama', 'Pendidikan', 'Umum', 'Prestasi'],
                     false,
                   ),
                   child: Container(
