@@ -57,7 +57,7 @@ class _CariInternetPageState extends State<CariInternetPage>
 
     final url = Uri(
       scheme: 'http',
-      host: '192.168.100.106',
+      host: '192.168.100.80',
       path: '/api_ekliping/cari_rss_google.php',
       queryParameters: {'keyword': keyword},
     );
@@ -92,7 +92,7 @@ class _CariInternetPageState extends State<CariInternetPage>
     );
 
     const urlSimpan =
-        'http://192.168.100.106/api_ekliping/simpan_berita_internet.php';
+        'http://192.168.100.80/api_ekliping/simpan_berita_internet.php';
 
     try {
       final response = await http.post(

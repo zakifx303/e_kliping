@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../session.dart';
 
 class TambahUserPage extends StatefulWidget {
   const TambahUserPage({super.key});
@@ -14,15 +15,18 @@ class _TambahUserPageState extends State<TambahUserPage> {
   final TextEditingController _namaController = TextEditingController();
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _adminPasswordController =
+      TextEditingController();
   bool _isLoading = false;
 
   Future<void> _tambahUser() async {
     if (_namaController.text.isEmpty ||
         _usernameController.text.isEmpty ||
-        _passwordController.text.isEmpty) {
+        _passwordController.text.isEmpty ||
+        _adminPasswordController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Semua kolom harus diisi!'),
+          content: Text('Semua kolom, termasuk password admin, harus diisi!'),
           backgroundColor: Colors.red,
         ),
       );
@@ -34,9 +38,11 @@ class _TambahUserPageState extends State<TambahUserPage> {
     });
 
     var uri = Uri.parse(
-      "http://192.168.100.106/api_ekliping/api_tambah_user.php",
+      "http://192.168.100.80/api_ekliping/api_tambah_user.php",
     );
     var request = http.MultipartRequest("POST", uri);
+    request.fields['admin_username'] = UserSession.currentUsername;
+    request.fields['admin_password'] = _adminPasswordController.text;
     request.fields['nama_lengkap'] = _namaController.text;
     request.fields['username'] = _usernameController.text;
     request.fields['password'] =
@@ -44,44 +50,43 @@ class _TambahUserPageState extends State<TambahUserPage> {
 
     try {
       var response = await request.send();
-      if (response.statusCode == 200) {
-        var responseData = await response.stream.bytesToString();
-        var data = jsonDecode(responseData);
+      var responseData = await response.stream.bytesToString();
+      if (!mounted) return;
+      var data = jsonDecode(responseData);
 
-        if (data['status'] == 'sukses') {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(data['pesan']),
-                backgroundColor: Colors.green,
-              ),
-            );
-            Navigator.pop(context); // Otomatis kembali ke halaman Settings
-          }
-        } else {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(data['pesan']),
-                backgroundColor: Colors.red,
-              ),
-            );
-          }
-        }
-      }
-    } catch (e) {
-      if (context.mounted) {
+      if (data['status'] == 'sukses') {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error jaringan: $e'),
-            backgroundColor: Colors.red,
-          ),
+          SnackBar(content: Text(data['pesan']), backgroundColor: Colors.green),
+        );
+        Navigator.pop(context); // Otomatis kembali ke halaman Settings
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(data['pesan']), backgroundColor: Colors.red),
         );
       }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error jaringan: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
     }
-    setState(() {
-      _isLoading = false;
-    });
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _namaController.dispose();
+    _usernameController.dispose();
+    _passwordController.dispose();
+    _adminPasswordController.dispose();
+    super.dispose();
   }
 
   @override
@@ -188,6 +193,27 @@ class _TambahUserPageState extends State<TambahUserPage> {
                     ),
                   ),
                   const SizedBox(height: 32),
+
+                  // Autentikasi ulang diperlukan oleh server untuk membuat akun
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: TextField(
+                      controller: _adminPasswordController,
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                        hintText: 'Password Admin',
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 14,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
 
                   // Tombol Putih
                   SizedBox(
