@@ -21,7 +21,7 @@ class _SearchPageState extends State<SearchPage> {
 
     final response = await http.get(
       Uri.parse(
-        "http://192.168.100.80/api_ekliping/cari_kliping.php?keyword=$keyword",
+        "http://10.96.163.233/api_ekliping/cari_kliping.php?keyword=$keyword",
       ),
     );
 
@@ -163,7 +163,7 @@ class _SearchPageState extends State<SearchPage> {
                             final String? namaGambar = item['gambar'];
                             final String urlGambar =
                                 (namaGambar != null && namaGambar.isNotEmpty)
-                                ? "http://192.168.100.80/api_ekliping/uploads/$namaGambar"
+                                ? "http://10.96.163.233/api_ekliping/uploads/$namaGambar"
                                 : "";
 
                             return Card(
