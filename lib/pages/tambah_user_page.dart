@@ -37,9 +37,7 @@ class _TambahUserPageState extends State<TambahUserPage> {
       _isLoading = true;
     });
 
-    var uri = Uri.parse(
-      "http://192.168.100.106/api_ekliping/api_tambah_user.php",
-    );
+    var uri = Uri.parse("http://192.168.1.34/api_ekliping/api_tambah_user.php");
     var request = http.MultipartRequest("POST", uri);
     request.fields['admin_username'] = UserSession.currentUsername;
     request.fields['admin_password'] = _adminPasswordController.text;
