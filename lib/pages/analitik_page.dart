@@ -21,7 +21,8 @@ class _AnalitikPageState extends State<AnalitikPage> {
   Map<String, int> _distribusi = {'positif': 0, 'netral': 0, 'negatif': 0};
   List<dynamic> _tren = [];
 
-  final String baseUrl = "http://192.168.100.106"; // Ganti dengan IP Anda
+  final String baseUrl =
+      "https://sipinjam.sedulang.web.id"; // Ganti dengan IP Anda
 
   @override
   void initState() {

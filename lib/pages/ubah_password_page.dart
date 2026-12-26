@@ -38,7 +38,7 @@ class _UbahPasswordPageState extends State<UbahPasswordPage> {
     });
 
     var uri = Uri.parse(
-      "http://192.168.100.106/api_ekliping/ubah_password.php",
+      "https://sipinjam.sedulang.web.id/api_ekliping/ubah_password.php",
     );
     var request = http.MultipartRequest("POST", uri);
     request.fields['username'] = _usernameController.text;

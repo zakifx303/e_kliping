@@ -5,7 +5,7 @@
         android:label="Eclips : E-kliping Humas Kemenag Babel"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"

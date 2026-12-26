@@ -92,7 +92,7 @@ class _CariInternetPageState extends State<CariInternetPage>
     );
 
     const urlSimpan =
-        'http://192.168.100.106/api_ekliping/simpan_berita_internet.php';
+        'https://sipinjam.sedulang.web.id/api_ekliping/simpan_berita_internet.php';
 
     try {
       final response = await http.post(
