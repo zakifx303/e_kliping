@@ -98,10 +98,7 @@ class _LoginPageState extends State<LoginPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // Logo Kemenag (Opsional, pertahankan jika ada)
-              Image.asset(
-                'assets/images/Kementerian_Agama_new_logo.png',
-                height: 100,
-              ),
+              Image.asset('assets/images/ekliping_logo.png', height: 100),
               const SizedBox(height: 16),
               const Text(
                 'E-Kliping & Media Monitoring',
