@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'E-Kliping Humas',
+      title: 'Eclips',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.light,

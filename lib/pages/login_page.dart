@@ -101,7 +101,7 @@ class _LoginPageState extends State<LoginPage> {
               Image.asset('assets/images/ekliping_logo.png', height: 100),
               const SizedBox(height: 16),
               const Text(
-                'E-Kliping & Media Monitoring',
+                'e-Kliping & Media Monitoring',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 40),
