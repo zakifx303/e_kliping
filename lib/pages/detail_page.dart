@@ -53,7 +53,7 @@ class _DetailPageState extends State<DetailPage> {
     try {
       final response = await http.post(
         Uri.parse(
-          'https://sipinjam.sedulang.web.id/api_ekliping/hapus_kliping.php',
+          'https://sipinjam.sedulang.web.id/api/api_ekliping/hapus_kliping.php',
         ),
         body: {'id': id},
       );
@@ -102,7 +102,7 @@ class _DetailPageState extends State<DetailPage> {
     // Cek Gambar
     final String? namaGambar = widget.data['gambar'];
     final String urlGambar = (namaGambar != null && namaGambar.isNotEmpty)
-        ? "https://sipinjam.sedulang.web.id/api_ekliping/uploads/$namaGambar"
+        ? "https://sipinjam.sedulang.web.id/api/api_ekliping/uploads/$namaGambar"
         : "";
 
     return Scaffold(

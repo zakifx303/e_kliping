@@ -210,7 +210,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
     });
 
     var uri = Uri.parse(
-      "https://sipinjam.sedulang.web.id/api_ekliping/edit_kliping.php",
+      "https://sipinjam.sedulang.web.id/api/api_ekliping/edit_kliping.php",
     );
     var request = http.MultipartRequest("POST", uri);
 
@@ -259,7 +259,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
     String urlGambarLama =
         (_dataSementara['gambar'] != null &&
             _dataSementara['gambar'].toString().isNotEmpty)
-        ? "https://sipinjam.sedulang.web.id/api_ekliping/uploads/${_dataSementara['gambar']}"
+        ? "https://sipinjam.sedulang.web.id/api/api_ekliping/uploads/${_dataSementara['gambar']}"
         : "";
 
     return Scaffold(

@@ -56,9 +56,9 @@ class _CariInternetPageState extends State<CariInternetPage>
     });
 
     final url = Uri(
-      scheme: 'http',
-      host: '192.168.100.106',
-      path: '/api_ekliping/cari_rss_google.php',
+      scheme: 'https',
+      host: 'sipinjam.sedulang.web.id',
+      path: '/api/api_ekliping/cari_rss_google.php',
       queryParameters: {'keyword': keyword},
     );
 
@@ -92,7 +92,7 @@ class _CariInternetPageState extends State<CariInternetPage>
     );
 
     const urlSimpan =
-        'https://sipinjam.sedulang.web.id/api_ekliping/simpan_berita_internet.php';
+        'https://sipinjam.sedulang.web.id/api/api_ekliping/simpan_berita_internet.php';
 
     try {
       final response = await http.post(

@@ -38,7 +38,7 @@ class _TambahUserPageState extends State<TambahUserPage> {
     });
 
     var uri = Uri.parse(
-      "https://sipinjam.sedulang.web.id/api_ekliping/api_tambah_user.php",
+      "https://sipinjam.sedulang.web.id/api/api_ekliping/api_tambah_user.php",
     );
     var request = http.MultipartRequest("POST", uri);
     request.fields['admin_username'] = UserSession.currentUsername;

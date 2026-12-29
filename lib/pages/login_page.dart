@@ -34,7 +34,7 @@ class _LoginPageState extends State<LoginPage> {
     try {
       var response = await http.post(
         Uri.parse(
-          "https://sipinjam.sedulang.web.id/api_ekliping/login.php",
+          "https://sipinjam.sedulang.web.id/api/api_ekliping/login.php",
         ), // Ganti dengan IP Anda
         body: {
           "username": _usernameController.text,

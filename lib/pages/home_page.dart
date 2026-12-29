@@ -244,7 +244,7 @@ class _HomeContentState extends State<HomeContent> {
   Future<List<dynamic>> _fetchKliping() async {
     final response = await http.get(
       Uri.parse(
-        "https://sipinjam.sedulang.web.id/api_ekliping/ambil_kliping.php",
+        "https://sipinjam.sedulang.web.id/api/api_ekliping/ambil_kliping.php",
       ),
     );
 
@@ -318,7 +318,7 @@ class _HomeContentState extends State<HomeContent> {
                 final String? namaGambar = item['gambar'];
                 final String urlGambar =
                     (namaGambar != null && namaGambar.isNotEmpty)
-                    ? "https://sipinjam.sedulang.web.id/api_ekliping/uploads/$namaGambar"
+                    ? "https://sipinjam.sedulang.web.id/api/api_ekliping/uploads/$namaGambar"
                     : "";
 
                 // 2. Tentukan Warna Pita berdasarkan Sentimen

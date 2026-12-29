@@ -58,7 +58,7 @@ class _AnalitikPageState extends State<AnalitikPage> {
       _isLoading = true;
     });
 
-    String url = "$baseUrl/api_ekliping/analitik.php";
+    String url = "$baseUrl/api/api_ekliping/analitik.php";
     if (_startDate != null && _endDate != null) {
       String start = DateFormat('yyyy-MM-dd').format(_startDate!);
       String end = DateFormat('yyyy-MM-dd').format(_endDate!);

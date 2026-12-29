@@ -21,7 +21,7 @@ class _SearchPageState extends State<SearchPage> {
 
     final response = await http.get(
       Uri.parse(
-        "https://sipinjam.sedulang.web.id/api_ekliping/cari_kliping.php?keyword=$keyword",
+        "https://sipinjam.sedulang.web.id/api/api_ekliping/cari_kliping.php?keyword=$keyword",
       ),
     );
 
@@ -163,7 +163,7 @@ class _SearchPageState extends State<SearchPage> {
                             final String? namaGambar = item['gambar'];
                             final String urlGambar =
                                 (namaGambar != null && namaGambar.isNotEmpty)
-                                ? "https://sipinjam.sedulang.web.id/api_ekliping/uploads/$namaGambar"
+                                ? "https://sipinjam.sedulang.web.id/api/api_ekliping/uploads/$namaGambar"
                                 : "";
 
                             return Card(
