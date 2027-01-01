@@ -102,7 +102,7 @@ class _DetailPageState extends State<DetailPage> {
     // Cek Gambar
     final String? namaGambar = widget.data['gambar'];
     final String urlGambar = (namaGambar != null && namaGambar.isNotEmpty)
-        ? "https://sipinjam.sedulang.web.id/api/api_ekliping/uploads/$namaGambar"
+        ? "https://sipinjam.sedulang.web.id/api_ekliping/uploads/$namaGambar"
         : "";
 
     return Scaffold(

@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import '../session.dart';
 import 'dart:async';
+import '../kecilkan_gambar.dart'; // Pastikan Anda sudah 'flutter pub add image_picker'
 
 class TambahKlipingPage extends StatefulWidget {
   final VoidCallback? onSaved;
@@ -46,10 +47,12 @@ class _TambahKlipingPageState extends State<TambahKlipingPage> {
       source: ImageSource.gallery,
     );
     if (pickedFile != null) {
-      setState(() {
-        _image = File(pickedFile.path);
-      });
-    }
+  final kecil = await kecilkanGambar(File(pickedFile.path));
+  if (!mounted) return;
+  setState(() {
+    _image = kecil;
+  });
+}
   }
 
   // Fungsi Mengosongkan Form (Tombol Batal)

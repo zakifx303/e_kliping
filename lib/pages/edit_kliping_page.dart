@@ -4,7 +4,8 @@ import 'dart:ui';
 import 'dart:io'; // Untuk File gambar
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:image_picker/image_picker.dart'; // Pastikan Anda sudah 'flutter pub add image_picker'
+import 'package:image_picker/image_picker.dart';
+import '../kecilkan_gambar.dart'; // Pastikan Anda sudah 'flutter pub add image_picker'
 
 class EditKlipingPage extends StatefulWidget {
   final Map<String, dynamic> dataAwal;
@@ -197,9 +198,11 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
     final ImagePicker picker = ImagePicker();
     final XFile? image = await picker.pickImage(source: ImageSource.gallery);
     if (image != null) {
-      setState(() {
-        _gambarBaru = File(image.path);
-      });
+      final kecil = await kecilkanGambar(File(image.path));
+        if (!mounted) return;
+        setState(() {
+          _gambarBaru = kecil;
+        });
     }
   }
 
@@ -224,6 +227,7 @@ class _EditKlipingPageState extends State<EditKlipingPage> {
     if (_gambarBaru != null) {
       var pic = await http.MultipartFile.fromPath("gambar", _gambarBaru!.path);
       request.files.add(pic);
+      debugPrint('Ukuran gambar:${await _gambarBaru!.length()~/ 1024} KB');
     }
 
     try {
