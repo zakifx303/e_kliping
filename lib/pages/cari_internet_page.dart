@@ -64,14 +64,16 @@ class _CariInternetPageState extends State<CariInternetPage>
 
     try {
       final response = await http.get(url);
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data['status'] == 'sukses') {
-          setState(() {
-            _searchResults = data['data'];
-          });
-        }
+      if (response.statusCode != 200) {
+        throw Exception('Server HTTP ${response.statusCode}');
       }
+      final data = jsonDecode(response.body);
+      if (data['status'] != 'sukses') {
+        throw Exception(data['pesan']);
+      }
+      setState(() {
+        _searchResults = data['data'];
+      });
     } catch (e) {
       ScaffoldMessenger.of(
         context,
@@ -92,7 +94,7 @@ class _CariInternetPageState extends State<CariInternetPage>
     );
 
     const urlSimpan =
-        'https://sipinjam.sedulang.web.id/api/api_ekliping/simpan_berita_internet.php';
+        'https://sipinjam.sedulang.web.id/api_ekliping/simpan_berita_internet.php';
 
     try {
       final response = await http.post(
